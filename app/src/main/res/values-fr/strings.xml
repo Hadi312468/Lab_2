@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lab 2 UI</string>
+    <string name="title_text">J\'aime Android</string>
+    <string name="switch_label">Interrupteur marche/arrêt</string>
+    <string name="press_me">Appuyez-moi</string>
+    <string name="check_this_out">Cochez ceci !</string>
+    <string name="edit_hint">J\'aime Android</string>
+    <string name="toast_message">L\'étiquette a été mise à jour.</string>
+    <string name="snackbar_prefix">La case est maintenant</string>
+    <string name="on">activée</string>
+    <string name="off">désactivée</string>
+    <string name="undo">Annuler</string>
+    <string name="content_desc_flag">Drapeau de langue</string>
+</resources>

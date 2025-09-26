@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Lab 2 UI</string>
+    <string name="title_text">I love Android</string>
+    <string name="switch_label">Switch on/off</string>
+    <string name="press_me">Press Me</string>
+    <string name="check_this_out">Check this out!</string>
+    <string name="edit_hint">I love Android</string>
+    <string name="toast_message">Label has been updated.</string>
+    <string name="snackbar_prefix">The checkbox is now</string>
+    <string name="on">on</string>
+    <string name="off">off</string>
+    <string name="undo">Undo</string>
+    <string name="content_desc_flag">Language flag</string>
+</resources>
