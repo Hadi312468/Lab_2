@@ -1,3 +1,13 @@
 <resources>
-    <string name="app_name">proper</string>
+    <string name="app_name">Lab 2</string>
+    <string name="title_text">I love Android</string>
+    <string name="switch_label">Switch on/off</string>
+    <string name="press_me">Press Me</string>
+    <string name="checkbox_label">Check this out!</string>
+    <string name="edit_hint">I love Android</string>
+    <string name="toast_message">Label has been updated.</string>
+    <string name="snackbar_prefix">The checkbox is now</string>
+    <string name="on_text">on</string>
+    <string name="off_text">off</string>
+    <string name="undo">Undo</string>
 </resources>
