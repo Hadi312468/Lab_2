@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Laboratoire 2</string>
-    <string name="title_text">J’adore Android</string>
-    <string name="switch_label">Interrupteur marche/arrêt</string>
-    <string name="press_me">Appuyez</string>
-    <string name="checkbox_label">Cochez ceci !</string>
-    <string name="edit_hint">J’adore Android</string>
-    <string name="toast_message">L’étiquette a été mise à jour.</string>
-    <string name="snackbar_prefix">La case est maintenant</string>
-    <string name="on_text">activée</string>
-    <string name="off_text">désactivée</string>
-    <string name="undo">Annuler</string>
+    <string name="app_name">Laboratoire 3</string>
+    <string name="enter_your_name">Entrez votre nom</string>
+    <string name="next">Suivant</string>
+    <string name="welcome">Bienvenue !</string>
+    <string name="welcome_with_name">Bienvenue %1$s !</string>
+    <string name="thank_you">Merci</string>
+    <string name="dont_call_me_that">Ne m’appelle pas comme ça</string>
+    <string name="content_description_name_input">Champ du nom</string>
 </resources>

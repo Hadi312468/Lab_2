@@ -1,13 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Lab 2</string>
-    <string name="title_text">I love Android</string>
-    <string name="switch_label">Switch on/off</string>
-    <string name="press_me">Press Me</string>
-    <string name="checkbox_label">Check this out!</string>
-    <string name="edit_hint">I love Android</string>
-    <string name="toast_message">Label has been updated.</string>
-    <string name="snackbar_prefix">The checkbox is now</string>
-    <string name="on_text">on</string>
-    <string name="off_text">off</string>
-    <string name="undo">Undo</string>
+    <string name="app_name">Lab 3</string>
+    <string name="enter_your_name">Enter your name</string>
+    <string name="next">Next</string>
+    <string name="welcome">Welcome!</string>
+    <string name="welcome_with_name">Welcome %1$s!</string>
+    <string name="thank_you">Thank You</string>
+    <string name="dont_call_me_that">Don’t call me that</string>
+    <string name="content_description_name_input">Name input</string>
 </resources>

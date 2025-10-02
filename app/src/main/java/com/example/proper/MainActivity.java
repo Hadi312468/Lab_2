@@ -1,70 +1,61 @@
-package your.package.name;
+package com.example.proper;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.ImageButton;
-import android.widget.Switch;
-import android.widget.TextView;
-import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView titleText;
-    private ImageButton flagButton;
-    private Switch mainSwitch;
-    private Button pressMeButton;
-    private CheckBox mainCheckbox;
-    private EditText mainEditText;
+    private EditText editName;
+
+    private static final int REQ_NAME = 1001;
+    private static final String PREFS = "prefs";
+    private static final String KEY_USERNAME = "username";
+    public static final String EXTRA_USERNAME = "username";
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-        setContentView(R.layout.activity_main_contraint);
+        editName = findViewById(R.id.editName);
+        Button btnNext = findViewById(R.id.btnNext);
 
-        bindViews();
-        wireUpLogic();
-    }
+        SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
+        String saved = sp.getString(KEY_USERNAME, "");
+        if (saved != null && !saved.isEmpty()) {
+            editName.setText(saved);
+        }
 
-    private void bindViews() {
-        titleText = findViewById(R.id.titleText);
-        flagButton = findViewById(R.id.flagButton);
-        mainSwitch = findViewById(R.id.mainSwitch);
-        pressMeButton = findViewById(R.id.pressMeButton);
-        mainCheckbox = findViewById(R.id.mainCheckbox);
-        mainEditText = findViewById(R.id.mainEditText);
-    }
-
-    private void wireUpLogic() {
-        pressMeButton.setOnClickListener(v -> {
-            String text = mainEditText.getText().toString();
-            titleText.setText(text);
-            Toast.makeText(
-                    this,
-                    getResources().getString(R.string.toast_message),
-                    Toast.LENGTH_SHORT
-            ).show();
+        btnNext.setOnClickListener(v -> {
+            String name = editName.getText().toString();
+            Intent i = new Intent(MainActivity.this, NameActivity.class);
+            i.putExtra(EXTRA_USERNAME, name);
+            startActivityForResult(i, REQ_NAME);
         });
+    }
 
-        // Checkbox: Snackbar "on/off" with Undo
-        mainCheckbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton cb, boolean isChecked) {
-                String state = getString(isChecked ? R.string.on_text : R.string.off_text);
-                String message = getString(R.string.snackbar_prefix) + " " + state;
+    @Override
+    protected void onPause() {
+        super.onPause();
+        getSharedPreferences(PREFS, MODE_PRIVATE)
+                .edit()
+                .putString(KEY_USERNAME, editName.getText().toString())
+                .apply();
+    }
 
-                Snackbar.make(cb, message, Snackbar.LENGTH_LONG)
-                        .setAction(getString(R.string.undo), click -> cb.setChecked(!isChecked))
-                        .show();
+    @Override @Deprecated
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_NAME) {
+            if (resultCode == 1) {
+                finish();
             }
-        });
-
-        flagButton.setOnClickListener(v -> mainSwitch.toggle());
+        }
     }
 }
